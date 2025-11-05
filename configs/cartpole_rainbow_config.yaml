@@ -1,0 +1,60 @@
+# Rainbow DQN CartPole Configuration
+
+env:
+  name: cartpole
+  type: cartpole
+  render_mode: null
+  max_episodes: 1000
+  max_steps_per_episode: 500
+  seed: 42
+
+agent:
+  type: rainbow_dqn
+  lr: 1e-3
+  gamma: 0.99
+  hidden_dim: 128
+  batch_size: 32
+  buffer_size: 10000
+  epsilon: 1.0
+  epsilon_min: 0.01
+  epsilon_decay: 0.995
+  update_target_freq: 100
+  n_atoms: 51
+  v_min: -10.0
+  v_max: 10.0
+
+training:
+  device: auto
+  num_episodes: 1000
+  eval_freq: 100
+  save_freq: 250
+  log_freq: 10
+  early_stopping:
+    enabled: true
+    patience: 50
+    min_delta: 0.01
+
+logging:
+  enabled: true
+  log_dir: logs
+  tensorboard:
+    enabled: true
+    log_dir: logs/tensorboard
+  wandb:
+    enabled: false
+    project: rl-cartpole
+    entity: null
+    tags: ["rl", "cartpole", "rainbow_dqn"]
+  console:
+    enabled: true
+    level: INFO
+
+model:
+  save_dir: models
+  load_path: null
+  checkpoint_freq: 100
+
+evaluation:
+  num_episodes: 100
+  deterministic: true
+  render: false

@@ -1,0 +1,66 @@
+# GridWorld DQN Configuration
+
+env:
+  name: gridworld
+  type: gridworld
+  render_mode: null
+  max_episodes: 2000
+  max_steps_per_episode: 100
+  seed: 42
+
+agent:
+  type: dqn
+  lr: 1e-3
+  gamma: 0.99
+  hidden_dim: 128
+  batch_size: 32
+  buffer_size: 10000
+  epsilon: 1.0
+  epsilon_min: 0.01
+  epsilon_decay: 0.995
+  update_target_freq: 100
+
+training:
+  device: auto
+  num_episodes: 2000
+  eval_freq: 200
+  save_freq: 500
+  log_freq: 20
+  early_stopping:
+    enabled: false
+    patience: 200
+    min_delta: 0.01
+
+logging:
+  enabled: true
+  log_dir: logs
+  tensorboard:
+    enabled: true
+    log_dir: logs/tensorboard
+  wandb:
+    enabled: false
+    project: rl-gridworld
+    entity: null
+    tags: ["rl", "gridworld", "dqn"]
+  console:
+    enabled: true
+    level: INFO
+
+model:
+  save_dir: models
+  load_path: null
+  checkpoint_freq: 200
+
+gridworld_env:
+  size: 5
+  start_pos: [0, 0]
+  goal_pos: [4, 4]
+  obstacles:
+    - [1, 1]
+    - [2, 2]
+    - [3, 1]
+
+evaluation:
+  num_episodes: 100
+  deterministic: true
+  render: false

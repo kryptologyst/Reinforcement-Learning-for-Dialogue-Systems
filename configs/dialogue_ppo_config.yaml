@@ -1,0 +1,68 @@
+# Dialogue PPO Configuration
+
+env:
+  name: dialogue
+  type: dialogue
+  render_mode: null
+  max_episodes: 1000
+  max_steps_per_episode: 100
+  seed: 42
+
+agent:
+  type: ppo
+  lr: 3e-4
+  gamma: 0.99
+  hidden_dim: 64
+  batch_size: 32
+  buffer_size: 10000
+  eps_clip: 0.2
+  k_epochs: 4
+
+training:
+  device: auto
+  num_episodes: 1000
+  eval_freq: 100
+  save_freq: 500
+  log_freq: 10
+  early_stopping:
+    enabled: false
+    patience: 100
+    min_delta: 0.01
+
+logging:
+  enabled: true
+  log_dir: logs
+  tensorboard:
+    enabled: true
+    log_dir: logs/tensorboard
+  wandb:
+    enabled: false
+    project: rl-dialogue
+    entity: null
+    tags: ["rl", "dialogue", "ppo"]
+  console:
+    enabled: true
+    level: INFO
+
+model:
+  save_dir: models
+  load_path: null
+  checkpoint_freq: 100
+
+dialogue_env:
+  user_goal:
+    food: pizza
+    service: delivery
+  utterances:
+    - "What food do you want?"
+    - "Dine in or delivery?"
+    - "Thanks for your order."
+    - "Do you want sushi?"
+    - "Pickup or delivery?"
+    - "Goodbye."
+  max_turns: 10
+
+evaluation:
+  num_episodes: 100
+  deterministic: true
+  render: false
